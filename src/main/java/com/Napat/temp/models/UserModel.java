@@ -1,4 +1,5 @@
-package com.jakkarin.temp.models;
+package com.Napat.temp.models;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -8,12 +9,18 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "users")
 public class UserModel {
-    //name,email
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(nullable=false,length=100)
     private String name;
+
+    @Column(nullable=false,unique=true)
     private String email;
+    
+    @Column(nullable=false)
+    private String password;
+
 
     public UserModel(){
         
@@ -22,6 +29,12 @@ public class UserModel {
     public UserModel(String name,String email){
         this.name = name;
         this.email = email;
+    }
+
+    public UserModel(String name,String email,String password){
+        this.name = name;
+        this.email = email;
+        this.password = password;
     }
 
     public String getName(){
@@ -47,7 +60,12 @@ public class UserModel {
         this.id = id;
     }
     
-
+    public String getPassword(){
+        return password;
+    }
+    public void setPassword(String password){
+        this.password = password;
+    }
 
     
 }

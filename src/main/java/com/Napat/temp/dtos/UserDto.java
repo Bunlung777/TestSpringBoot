@@ -1,8 +1,12 @@
-package com.jakkarin.temp.dtos;
+package com.Napat.temp.dtos;
+
+import jakarta.validation.constraints.NotBlank;
 
 public class UserDto {
     //name,email
     private String name;
+
+    @NotBlank(message = "Email is mandatory")
     private String email;
 
     public UserDto(String name,String email){
@@ -17,5 +21,14 @@ public class UserDto {
     public String getEmail(){
         return email;
     }
-  
+
+    public String setName(String name){
+        return this.name = name;
+    }
+
+    public String setEmail(String email){
+        return this.email = email;
+    }
+    
+
 }

@@ -1,7 +1,6 @@
-package com.jakkarin.temp.dtos;
+package com.Napat.temp.dtos;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Message {
 

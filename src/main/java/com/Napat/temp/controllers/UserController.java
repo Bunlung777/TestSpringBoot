@@ -1,8 +1,9 @@
-package com.jakkarin.temp.controllers;
+package com.Napat.temp.controllers;
 
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -10,10 +11,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
-import com.jakkarin.temp.dtos.UserDto;
-import com.jakkarin.temp.models.UserModel;
-import com.jakkarin.temp.repositories.UserRepository;
+import com.Napat.temp.dtos.UserDto;
+import com.Napat.temp.models.UserModel;
+import com.Napat.temp.repositories.UserRepository;
+
+import jakarta.validation.Valid;
+
+
 
 @RestController
 public class UserController {
@@ -35,6 +41,18 @@ public class UserController {
                 .map(user -> new UserDto(user.getName(), user.getEmail()))
                 .findFirst()
                 .orElse(null);
+    }
+
+    @PostMapping("/users/search")
+    public UserDto getUserByEmail(@Valid @RequestBody UserDto userDto) {
+        UserDto foundUser = userRepository.findByEmail(userDto.getEmail())
+                .map(user -> new UserDto(user.getName(), user.getEmail()))
+                .orElse(null);
+
+        if(foundUser == null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"user not found");
+        }
+        return foundUser;
     }
 
     @PostMapping("/users")
